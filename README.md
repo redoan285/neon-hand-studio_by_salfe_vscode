@@ -1,31 +1,23 @@
-# Neon Hand Studio
+# HandConnect × Neon Hand Studio
 
-A responsive, browser-based hand tracking playground using MediaPipe Tasks Vision, Canvas 2D particles and a Three.js energy orb.
+A browser-based hand-tracking experience centered on the HandConnect project: fingertips connect with bright neon lines, while the Neon Hand Studio controls add gesture-reactive particles, a pinch orb, themes and snapshots.
 
-## Run on a computer
+## Run locally
 
-Camera access requires a secure context. Do not open `index.html` by double-clicking it.
+Camera access requires HTTPS or `localhost`. Do not open `index.html` directly from disk.
 
-**VS Code:** Open this folder, use the Live Server extension, then open the local URL (usually `http://127.0.0.1:5500`).
+- **VS Code:** Open this folder and start it with the Live Server extension.
+- **Python:** Run `python -m http.server 8000` in this folder and open `http://localhost:8000`.
+- **Phone:** Deploy the folder to an HTTPS static host such as GitHub Pages or Netlify.
 
-**Python:** In this folder run `python -m http.server 8000`, then visit `http://localhost:8000`.
+## Included
 
-## Run on a phone
+- MediaPipe Hand Landmarker, configured to track up to two hands
+- Colored hand outlines and skeleton landmarks
+- Matching fingertip connections between two hands; a fingertip light web for one hand
+- Live hand count, FPS, gesture and estimated fingertip spread
+- Gesture-reactive neon particles and a Three.js orb on pinch
+- Color themes, effect toggles, particle intensity and downloadable snapshots
+- Local camera processing; video is not uploaded
 
-For camera access, open the app using an **HTTPS** address. Deploy the extracted folder to an HTTPS static host such as GitHub Pages or Netlify. Plain `http://192.168...` LAN addresses are generally not treated as secure contexts by mobile browsers.
-
-## Features
-- MediaPipe Hand Landmarker, configured for up to two hands
-- Heuristic recognition: open palm, fist, pinch, peace sign and thumbs up
-- Gesture-reactive neon particle trails and bursts
-- Three.js wireframe orb on pinch
-- Skeleton overlay, FPS and hand count
-- Theme and particle intensity controls
-- Camera permission handling and stream cleanup
-
-## Notes
-- Internet is required to load MediaPipe, its model, Three.js and web fonts from CDNs.
-- Gesture recognition is heuristic, not a trained gesture classifier. Accuracy varies with hand orientation, lighting and camera angle; thumbs-up and open-palm detection may need tuning.
-- Performance depends on the device and browser. Disable the 3D orb or lower particle intensity on slower phones.
-- Camera frames are processed locally in the browser; this app does not upload video.
-- Before production use, test on target devices, pin/audit dependencies and verify browser compatibility.
+MediaPipe, its model, Three.js and web fonts load from CDNs, so an internet connection is required. Gesture recognition is heuristic and can vary with camera angle, lighting and hand orientation. Test on target devices before production use.
