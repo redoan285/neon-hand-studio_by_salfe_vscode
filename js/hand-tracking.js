@@ -9,18 +9,20 @@ export class HandTracker {
     this.lastTime = -1;
     this.lastResult = null;
     this.running = false;
+    this.facingMode = 'user';
   }
 
-  async start() {
+  async start(facingMode = 'user') {
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Camera access needs HTTPS or localhost in a modern browser.');
     }
+    this.facingMode = facingMode;
     this.onStatus('requesting camera');
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: {
-          facingMode: 'user',
+          facingMode: this.facingMode,
           width: { ideal: 1280 },
           height: { ideal: 720 },
           frameRate: { ideal: 30, max: 30 }
@@ -74,6 +76,12 @@ export class HandTracker {
       this.stop();
       throw error;
     }
+  }
+
+  async flip() {
+    const next = this.facingMode === 'user' ? 'environment' : 'user';
+    this.stop();
+    await this.start(next);
   }
 
   detect() {

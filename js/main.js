@@ -37,7 +37,6 @@ let glow = true;
 let viewWidth = 0;
 let viewHeight = 0;
 let lastBurst = { burst: 0, ring: 0, strobe: 0 };
-
 function distance(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0));
 }
@@ -207,7 +206,12 @@ async function start() {
   $('status').textContent = 'Starting camera…';
   $('help').textContent = 'Requesting camera and loading hand tracking…';
   try {
-    await tracker.start();
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    await tracker.start(isMobile ? 'user' : 'user');
+    if (isMobile) {
+      const track = tracker.stream.getVideoTracks()[0];
+      track.applyConstraints({ width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 24 } });
+    }
     running = true;
     $('status').textContent = 'Camera active';
     $('dot').classList.add('active');
@@ -317,6 +321,20 @@ function snapshot() {
 $('start').addEventListener('click', start);
 $('stop').addEventListener('click', stop);
 $('snap').addEventListener('click', snapshot);
+$('camera-flip').addEventListener('click', async () => {
+  if (!running) return;
+  $('camera-flip').disabled = true;
+  $('camera-flip').textContent = '↻';
+  try {
+    await tracker.flip();
+    $('status').textContent = tracker.facingMode === 'user' ? 'Front camera' : 'Rear camera';
+  } catch (error) {
+    console.error(error);
+    $('help').textContent = 'Could not flip camera.';
+  } finally {
+    $('camera-flip').disabled = false;
+  }
+});
 $('intensity').addEventListener('input', event => {
   particles.intensity = Number(event.target.value);
   $('intensityValue').textContent = `${event.target.value}%`;
